@@ -1,0 +1,181 @@
+<svg width="900" height="250" viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#091525"/>
+      <stop offset="100%" stop-color="#030508"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="text-glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      @keyframes draw {
+        from { stroke-dashoffset: 3000; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes appear {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.55; }
+        50%       { opacity: 1; }
+      }
+      @keyframes gold-appear {
+        from { stroke-dashoffset: 320; opacity: 0; }
+        to   { stroke-dashoffset: 0;   opacity: 0.65; }
+      }
+      .ecg {
+        fill: none;
+        stroke: #00D4FF;
+        stroke-width: 1.5;
+        stroke-dasharray: 3000;
+        stroke-dashoffset: 3000;
+        filter: url(#glow);
+        animation: draw 3.5s ease 0.2s forwards;
+      }
+      .ecg-halo {
+        fill: none;
+        stroke: #00D4FF;
+        stroke-width: 7;
+        stroke-dasharray: 3000;
+        stroke-dashoffset: 3000;
+        opacity: 0.07;
+        animation: draw 3.5s ease 0.2s forwards;
+      }
+      .name {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 54px;
+        font-weight: 700;
+        letter-spacing: 11px;
+        fill: #FFFFFF;
+        opacity: 0;
+        filter: url(#text-glow);
+        animation: appear 1.2s ease 1s forwards;
+      }
+      .sub {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 10px;
+        letter-spacing: 4px;
+        fill: #00D4FF;
+        opacity: 0;
+        animation: appear 1.2s ease 1.5s forwards;
+      }
+      .gold-rule {
+        stroke: #C9A84C;
+        stroke-width: 0.6;
+        stroke-dasharray: 320;
+        stroke-dashoffset: 320;
+        animation: gold-appear 1s ease 1.8s forwards;
+      }
+      .dot {
+        fill: #C9A84C;
+        opacity: 0;
+        animation: appear 0.5s ease 3.5s forwards, pulse 2.5s ease-in-out 4s infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="250" rx="8" fill="url(#bg)"/>
+
+  <!-- Grid -->
+  <g stroke="#0D2040" stroke-width="0.5" opacity="0.45">
+    <line x1="0"   y1="62"  x2="900" y2="62"/>
+    <line x1="0"   y1="125" x2="900" y2="125"/>
+    <line x1="0"   y1="188" x2="900" y2="188"/>
+    <line x1="225" y1="0"   x2="225" y2="250"/>
+    <line x1="450" y1="0"   x2="450" y2="250"/>
+    <line x1="675" y1="0"   x2="675" y2="250"/>
+  </g>
+
+  <!-- ─── TOP ECG ─────────────────────────────────────────── -->
+  <!-- halo -->
+  <path class="ecg-halo" d="
+    M 0,40
+    L 80,40
+    C 95,40 103,30 110,30 C 117,30 121,40 127,40
+    L 133,45 L 141,7 L 148,65
+    C 158,65 172,30 195,40
+    L 390,40
+    C 405,40 413,30 420,30 C 427,30 431,40 437,40
+    L 443,45 L 451,7 L 458,65
+    C 468,65 482,30 505,40
+    L 700,40
+    C 715,40 723,30 730,30 C 737,30 741,40 747,40
+    L 753,45 L 761,7 L 768,65
+    C 778,65 792,30 815,40
+    L 900,40
+  "/>
+  <!-- line -->
+  <path class="ecg" d="
+    M 0,40
+    L 80,40
+    C 95,40 103,30 110,30 C 117,30 121,40 127,40
+    L 133,45 L 141,7 L 148,65
+    C 158,65 172,30 195,40
+    L 390,40
+    C 405,40 413,30 420,30 C 427,30 431,40 437,40
+    L 443,45 L 451,7 L 458,65
+    C 468,65 482,30 505,40
+    L 700,40
+    C 715,40 723,30 730,30 C 737,30 741,40 747,40
+    L 753,45 L 761,7 L 768,65
+    C 778,65 792,30 815,40
+    L 900,40
+  "/>
+  <!-- R-peak dots -->
+  <circle class="dot" cx="141" cy="7"  r="2.5"/>
+  <circle class="dot" cx="451" cy="7"  r="2.5"/>
+  <circle class="dot" cx="761" cy="7"  r="2.5"/>
+
+  <!-- ─── CENTER TEXT ─────────────────────────────────────── -->
+  <text x="450" y="126" text-anchor="middle" class="name">RAHUL PS</text>
+  <text x="450" y="148" text-anchor="middle" class="sub">AXISVALE SYSTEMS  ·  SIGNAL LABS  ·  KERALA, INDIA</text>
+  <line x1="315" y1="163" x2="585" y2="163" class="gold-rule" fill="none"/>
+
+  <!-- ─── BOTTOM ECG ────────────────────────────────────────  -->
+  <!-- halo -->
+  <path class="ecg-halo" d="
+    M 0,210
+    L 80,210
+    C 95,210 103,200 110,200 C 117,200 121,210 127,210
+    L 133,215 L 141,177 L 148,235
+    C 158,235 172,200 195,210
+    L 390,210
+    C 405,210 413,200 420,200 C 427,200 431,210 437,210
+    L 443,215 L 451,177 L 458,235
+    C 468,235 482,200 505,210
+    L 700,210
+    C 715,210 723,200 730,200 C 737,200 741,210 747,210
+    L 753,215 L 761,177 L 768,235
+    C 778,235 792,200 815,210
+    L 900,210
+  "/>
+  <!-- line -->
+  <path class="ecg" d="
+    M 0,210
+    L 80,210
+    C 95,210 103,200 110,200 C 117,200 121,210 127,210
+    L 133,215 L 141,177 L 148,235
+    C 158,235 172,200 195,210
+    L 390,210
+    C 405,210 413,200 420,200 C 427,200 431,210 437,210
+    L 443,215 L 451,177 L 458,235
+    C 468,235 482,200 505,210
+    L 700,210
+    C 715,210 723,200 730,200 C 737,200 741,210 747,210
+    L 753,215 L 761,177 L 768,235
+    C 778,235 792,200 815,210
+    L 900,210
+  "/>
+  <!-- R-peak dots (bottom) -->
+  <circle class="dot" cx="141" cy="177" r="2.5"/>
+  <circle class="dot" cx="451" cy="177" r="2.5"/>
+  <circle class="dot" cx="761" cy="177" r="2.5"/>
+
+</svg>
